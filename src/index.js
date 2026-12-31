@@ -37,17 +37,17 @@ const fetchWeatherData = async (lat, lon) => {
 
 
 //input city form, processing and getting result city data from API requests
-const form = document.getElementById('city-input-field');
+const city_input_form = document.getElementById('city-input-field');
 
-cityInput.addEventListener('input', () => {
-  document.getElementById('city').textContent = `City: ${cityInput.value}`;
+city_input_form.addEventListener('input', () => {
+  document.getElementById('city').textContent = `City: ${city_input_form.value}`;
 });
 
 const resetButton = document.getElementById('resetBtn');
 
 
 resetButton.addEventListener('click', () => {
-  form.reset();
+  city_input_form.reset();
   document.getElementById('city').textContent = 'City:';
   document.getElementById('landscape_text').textContent = '';
   document.getElementById('wind_speed_text').textContent = 'Wind speed:';
@@ -58,10 +58,10 @@ resetButton.addEventListener('click', () => {
   document.getElementById('numeric-temp').textContent = '';
 });
 
-form.addEventListener('submit', async function(event) {
+city_input_form.addEventListener('submit', async function(event) {
   event.preventDefault();
 
-  const formData = new FormData(form);
+  const formData = new FormData(city_input_form);
   console.log('formData')
 
   const city = formData.get('city')
